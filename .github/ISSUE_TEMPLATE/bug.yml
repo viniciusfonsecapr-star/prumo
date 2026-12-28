@@ -1,0 +1,29 @@
+name: Relatar um problema
+description: Algo não funcionou ou o prompt saiu errado.
+title: "[Problema] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Esta página é pública. Não cole senhas, chaves nem dados pessoais.
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde aconteceu?
+      options: [Site, Claude Code, Claude no site ou aplicativo, Codex, ChatGPT, Antigravity, Cursor, Gemini, GitHub Copilot, Outro]
+    validations: { required: true }
+  - type: textarea
+    id: ocorreu
+    attributes:
+      label: O que aconteceu?
+      description: Conte o que você pediu e o que apareceu. Troque dados reais por exemplos.
+    validations: { required: true }
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que você esperava?
+  - type: input
+    id: sistema
+    attributes:
+      label: Sistema e versão do Node.js
+      placeholder: Windows 11, Node.js 24

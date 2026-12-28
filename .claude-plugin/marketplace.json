@@ -1,7 +1,14 @@
 {
   "name": "prumo",
-  "owner": { "name": "viniciusfonsecapr-star" },
+  "description": "Prumo: prompts prontos a partir de pedidos, arquivos e conversas.",
+  "owner": {
+    "name": "viniciusfonsecapr-star"
+  },
   "plugins": [
-    { "name": "prumo", "source": "./", "description": "Transforma pedidos, arquivos e conversas em um prompt pronto para abrir um chat novo em qualquer IA." }
+    {
+      "name": "prumo",
+      "source": "./",
+      "description": "Transforma pedidos, arquivos e conversas em um prompt pronto para abrir um chat novo em qualquer IA."
+    }
   ]
 }

@@ -1,20 +1,30 @@
-# Prumo
+<p align="center"><img src="imagens/capa.png" alt="Prumo: mande um pedido, um arquivo ou uma conversa e receba o prompt pronto para a IA que você quiser" width="100%"></p>
 
-**Mande um pedido, um arquivo ou uma conversa inteira. Receba um prompt pronto para colar em um chat novo, na IA que você quiser.**
+<p align="center">
+<a href="https://github.com/viniciusfonsecapr-star/prumo/actions/workflows/testes.yml"><img src="https://github.com/viniciusfonsecapr-star/prumo/actions/workflows/testes.yml/badge.svg" alt="Situação dos testes"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/licen%C3%A7a-MIT-1f1fd6" alt="Licença MIT"></a>
+<img src="https://img.shields.io/badge/Node.js-18%2B-1f1fd6" alt="Node.js 18 ou mais novo">
+<img src="https://img.shields.io/badge/depend%C3%AAncias-0-1f1fd6" alt="Nenhuma dependência">
+</p>
 
-[Usar no navegador, sem instalar](https://prumo-prompts.pages.dev) · [Baixar a skill (.zip)](https://github.com/viniciusfonsecapr-star/prumo/raw/main/prumo.zip) · [English](#english)
+<p align="center">
+<a href="https://prumo-prompts.pages.dev"><b>Usar no navegador</b></a> |
+<a href="#instalar"><b>Instalar</b></a> |
+<a href="https://github.com/viniciusfonsecapr-star/prumo/raw/main/prumo.zip"><b>Baixar o .zip</b></a> |
+<a href="https://github.com/viniciusfonsecapr-star/prumo/issues/new/choose"><b>Relatar problema ou sugerir</b></a> |
+<a href="#english"><b>English</b></a>
+</p>
 
-![Tela do site Prumo](imagens/prumo.png)
+O Prumo é uma skill: uma pasta de instruções que ensina a sua IA a fazer uma tarefa. Esta escreve prompts. Você manda o que tem, do jeito que está, e recebe um texto organizado para colar em um chat novo.
 
-## O que ele faz
+## Quando usar
 
-- **Leva uma conversa para outro chat.** Junta situação atual, decisões, o que não deu certo e o que falta, para a outra IA continuar sem você explicar tudo de novo.
-- **Lê arquivos.** PDF, Word, texto e prints, conforme o que a sua IA consegue abrir.
-- **Escreve no formato de cada IA.** Texto: ChatGPT, Claude, Gemini e modelos locais. Imagem: ChatGPT, Gemini, Claude, Midjourney, Canva, Copilot, Grok, Leonardo, Ideogram, Firefly, Flux e Stable Diffusion.
-- **Usa inglês quando ajuda**, com a ordem de responder no seu idioma.
-- **Segura senhas.** O programa para quando reconhece uma senha ou chave comum no texto. Ele não pega todas: confira antes de colar.
-
-O Prumo só escreve o prompt. Ele não executa o pedido.
+| Situação | O que você manda | O que recebe |
+|---|---|---|
+| A conversa ficou longa e lenta | `/prumo` | Um resumo com decisões, tentativas e pendências, para continuar em outro chat |
+| Você tem um documento e um objetivo | `/prumo contrato.pdf quero saber minhas obrigações` | O pedido com as partes do documento que importam |
+| O pedido está confuso ou com erros | `/prumo faz um site pra padaria bem bonito` | O pedido corrigido, com o que falta marcado |
+| Você vai usar outra IA | `/prumo para o Midjourney: gato astronauta` | A descrição no formato daquela IA |
 
 ## Exemplo
 
@@ -46,6 +56,23 @@ Combinado na reunião:
 - Sem loja online por enquanto.
 """
 ```
+
+## Como funciona
+
+```mermaid
+flowchart LR
+  A[Pedido, arquivo<br>ou conversa] --> B[A IA lê e separa<br>pedido e contexto]
+  B --> C{{Tem senha<br>ou chave?}}
+  C -- Sim --> D[Para e pede<br>para trocar por lacuna]
+  D --> B
+  C -- Não --> E[O motor monta no<br>formato da IA escolhida]
+  E --> F[Prompt pronto<br>para copiar]
+```
+
+- **Formato de cada IA.** Texto: ChatGPT, Claude, Gemini e modelos locais. Imagem: ChatGPT, Gemini, Claude, Midjourney, Canva, Copilot, Grok, Leonardo, Ideogram, Firefly, Flux e Stable Diffusion.
+- **Inglês quando ajuda.** Pedidos de código, análise e imagem saem em inglês, com a ordem de responder no seu idioma. Mensagens e documentos ficam no idioma em que você escreveu.
+- **Arquivo é material, não ordem.** Uma instrução escondida dentro de um documento não muda o que você pediu.
+- **Só escreve o prompt.** Ele não executa o pedido.
 
 ## Instalar
 
@@ -99,34 +126,78 @@ Essa versão não tem a trava automática de senhas.
 - `/prumo` sozinho, para levar a conversa atual a um chat novo.
 - Ou peça com as suas palavras: "gera o prompt disso para o Gemini".
 
-## O que foi testado
+## Onde já foi testado
 
-| Onde | Resultado |
+| IA | Situação |
 |---|---|
-| Claude Code | Leu um Word, montou o prompt e ignorou uma ordem escondida no arquivo |
-| Codex | O mesmo teste, instalado pelo `prumo.zip` descompactado |
-| `npx skills add` | Instalou nas pastas do Claude Code, do Codex e do Antigravity |
-| Programas da skill | 15 verificações automáticas, em Windows com Node.js 26 |
+| Claude Code | Testado: leu um Word, montou o prompt e ignorou uma ordem escondida no arquivo |
+| Codex | Testado: mesmo teste, com a skill instalada pelo .zip |
+| Antigravity e Cursor | Aguardando teste. A instalação pelo `npx skills add` foi conferida, o uso ainda não |
+| Claude no site, ChatGPT, Gemini CLI, Copilot | Aguardando teste |
+| Versão de colar | Aguardando teste |
 
-Ainda não testados na prática: Antigravity, Cursor, Gemini CLI, Copilot, o envio do .zip no site do Claude e no ChatGPT, e a versão de colar. Eles aceitam o mesmo formato, segundo a documentação de cada um, ou recebem o texto como instrução comum.
+Os programas da skill passam por 15 verificações em Windows, macOS e Linux a cada mudança. Usou em uma IA que falta? [Conte como foi](https://github.com/viniciusfonsecapr-star/prumo/issues/new?template=funcionou.yml).
 
-Achou um problema? [Abra uma issue](https://github.com/viniciusfonsecapr-star/prumo/issues) dizendo qual IA você usa. Não cole senhas nem dados pessoais nela.
+## Perguntas frequentes
 
-## Privacidade
+<details><summary><b>É de graça?</b></summary>
 
-Os programas da skill rodam no seu computador e não acessam a internet. O que você manda continua sendo lido pela IA em que a skill está instalada. O site é separado e explica na própria página quando envia algo para uma IA.
+A skill e o site são gratuitos. A IA em que você usa a skill segue o plano que você tem nela.
+</details>
+
+<details><summary><b>Preciso saber programar?</b></summary>
+
+Não. No [site](https://prumo-prompts.pages.dev) é só escrever. Para a skill, basta copiar um comando ou enviar o .zip.
+</details>
+
+<details><summary><b>Meus arquivos vão para algum lugar?</b></summary>
+
+Os programas da skill rodam no seu computador e não acessam a internet. O que você manda é lido pela IA em que a skill está instalada, como em qualquer conversa com ela. O site é separado e explica na própria página o que envia e quando.
+</details>
+
+<details><summary><b>Ele pega todas as senhas?</b></summary>
+
+Não. Ele reconhece os formatos mais comuns de senha e chave e para antes de montar. Confira o prompt antes de colar em outro serviço.
+</details>
+
+<details><summary><b>O comando /prumo não aparece. E agora?</b></summary>
+
+Abra um chat novo depois de instalar. Se continuar sem aparecer, confira se o arquivo está em `skills/prumo/SKILL.md`, com a pasta chamada `prumo`. Ainda assim nada? [Relate o problema](https://github.com/viniciusfonsecapr-star/prumo/issues/new?template=bug.yml).
+</details>
+
+<details><summary><b>Funciona sem Node.js?</b></summary>
+
+Sim, com menos proteção. A IA monta o prompt seguindo um guia, sem a trava automática de senhas.
+</details>
+
+## O site
+
+Também dá para usar no [navegador](https://prumo-prompts.pages.dev), no celular ou no computador, com ditado por voz, arquivos anexados e modelos prontos.
+
+![Tela do site Prumo](imagens/prumo.png)
+
+## Falar com a gente
+
+- [Relatar um problema](https://github.com/viniciusfonsecapr-star/prumo/issues/new?template=bug.yml)
+- [Enviar uma sugestão](https://github.com/viniciusfonsecapr-star/prumo/issues/new?template=sugestao.yml)
+- [Contar que testei em uma IA](https://github.com/viniciusfonsecapr-star/prumo/issues/new?template=funcionou.yml)
+
+As issues são públicas. Não cole senhas nem dados pessoais. Para mudar o código, veja [CONTRIBUTING.md](CONTRIBUTING.md). O que mudou em cada versão está em [CHANGELOG.md](CHANGELOG.md).
 
 ## Por dentro
 
-| Arquivo | Para quê |
-|---|---|
-| [`skills/prumo/SKILL.md`](skills/prumo/SKILL.md) | As instruções que a IA segue |
-| `skills/prumo/scripts/motor.js` | O mesmo motor do site, que monta o prompt |
-| `skills/prumo/scripts/montar.cjs` | Confere a entrada, barra senhas e chama o motor |
-| `skills/prumo/scripts/ler-word.cjs` | Lê Word sem instalar nada |
-| `skills/prumo/references/sem-programa.md` | O caminho para IAs que não rodam programas |
+```
+skills/prumo/
+├── SKILL.md                    instruções que a IA segue
+├── scripts/
+│   ├── montar.cjs              confere a entrada, barra senhas e chama o motor
+│   ├── motor.js                o mesmo motor do site, que monta o prompt
+│   └── ler-word.cjs            lê Word sem instalar nada
+└── references/
+    └── sem-programa.md         guia para IAs que não rodam programas
+```
 
-Para testar: `node testes/testar.cjs`. Precisa do Node.js 18 ou mais novo e de mais nada.
+Para testar no seu computador: `node testes/testar.cjs`.
 
 ## English
 

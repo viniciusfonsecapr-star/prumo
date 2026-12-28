@@ -1,0 +1,21 @@
+name: Contar que testei em uma IA
+description: Ajude a completar a tabela de IAs testadas.
+title: "[Teste] "
+body:
+  - type: input
+    id: ia
+    attributes:
+      label: Qual IA e qual plano?
+      placeholder: Antigravity, plano gratuito
+    validations: { required: true }
+  - type: dropdown
+    id: resultado
+    attributes:
+      label: Funcionou?
+      options: [Sim, Em parte, Não]
+    validations: { required: true }
+  - type: textarea
+    id: detalhes
+    attributes:
+      label: Como você instalou e o que aconteceu?
+      description: Não cole senhas nem dados pessoais.

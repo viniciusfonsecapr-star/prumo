@@ -1,8 +1,10 @@
 {
   "name": "prumo",
   "description": "Transforma pedidos, arquivos e conversas em um prompt pronto para abrir um chat novo em qualquer IA.",
-  "version": "1.0.0",
-  "author": { "name": "viniciusfonsecapr-star" },
+  "version": "1.0.1",
+  "author": {
+    "name": "viniciusfonsecapr-star"
+  },
   "homepage": "https://prumo-prompts.pages.dev",
   "repository": "https://github.com/viniciusfonsecapr-star/prumo",
   "license": "MIT"

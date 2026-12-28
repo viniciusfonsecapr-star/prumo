@@ -1,0 +1,14 @@
+name: Enviar uma sugestão
+description: Uma ideia, uma IA que falta ou algo que pode ficar mais simples.
+title: "[Sugestão] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: ideia
+    attributes:
+      label: Qual é a sua ideia?
+    validations: { required: true }
+  - type: textarea
+    id: ajuda
+    attributes:
+      label: Em que situação ela ajudaria?
