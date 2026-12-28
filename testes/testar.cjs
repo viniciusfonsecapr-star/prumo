@@ -1,0 +1,23 @@
+// node testes/testar.cjs   (sem rede, sem instalar nada)
+const { spawnSync } = require('child_process'), fs = require('fs'), path = require('path');
+const raiz = path.join(__dirname, '..'), skill = path.join(raiz, 'skills/prumo'), S = path.join(skill, 'scripts');
+let falhas = 0; const ok = (x, n, e) => { if (!x) falhas++; console.log((x ? 'ok    ' : 'FALHA ') + n, x ? '' : e); };
+const roda = (o) => { const r = spawnSync(process.execPath, [path.join(S, 'montar.cjs'), '-'], { input: typeof o === 'string' ? o : JSON.stringify(o), encoding: 'utf8' }); return { c: r.status, t: r.stdout + r.stderr }; };
+let r = roda({ platform: 'chatgpt', pedido: 'Escreva um e-mail pedindo mais prazo ao cliente', contexto: 'Cliente: Padaria Sol. Prazo atual 15/01.' });
+ok(r.c === 0 && /# Tarefa/.test(r.t) && /15\/01/.test(r.t), 'prompt em português', r);
+r = roda({ platform: 'claude', tarefa: 'codigo', pedido: 'Crie uma função que valida CPF' }); ok(r.c === 4 && /ingles/.test(r.t), 'pede a tradução quando vai em inglês', r);
+r = roda({ platform: 'claude', tarefa: 'codigo', pedido: 'Crie uma função que valida CPF', ingles: { pedido: 'Create a function that validates a CPF' } }); ok(r.c === 0 && /<task>/.test(r.t) && /Brazilian Portuguese/.test(r.t), 'prompt em inglês com resposta em português', r);
+r = roda({ platform: 'gemini', lingua: 'en', idiomaOrigem: 'es', pedido: 'Escribe un plan de estudios', ingles: { pedido: 'Write a study plan' } }); ok(r.c === 0 && /in Spanish/.test(r.t), 'pessoa que escreve em espanhol', r);
+r = roda({ platform: 'midjourney', pedido: 'Um gato na lua', ingles: { pedido: 'A cat on the moon' } }); ok(r.c === 0 && /--ar/.test(r.t), 'imagem', r);
+r = roda({ pedido: 'Arrume o acesso', contexto: 'senha: exemplo2026x' }); ok(r.c === 3 && !/exemplo2026x/.test(r.t), 'senha não passa nem aparece no aviso', r);
+r = roda({ pedido: 'Arrume o acesso', lingua: 'pt', contexto: 'senha: [senha]' }); ok(r.c === 0, 'lacuna passa', r);
+r = roda({ platform: 'xyz', pedido: 'oi' }); ok(r.c === 2 && /midjourney/.test(r.t), 'valor errado lista os válidos', r);
+r = roda('{'); ok(r.c === 2, 'JSON quebrado', r);
+r = roda({ pedido: 'Revise', lingua: 'pt', contexto: '```js\n1\n```' }); ok(r.c === 0 && /````text/.test(r.t), 'crases dentro do contexto', r);
+r = spawnSync(process.execPath, [path.join(S, 'ler-word.cjs'), path.join(__dirname, 'exemplo.docx')], { encoding: 'utf8' }); ok(r.status === 0 && /Sol & Filhos/.test(r.stdout) && /R\$ 1\.800,00/.test(r.stdout), 'lê Word', r);
+r = spawnSync(process.execPath, [path.join(S, 'ler-word.cjs'), __filename], { encoding: 'utf8' }); ok(r.status === 2, 'recusa o que não é Word', r);
+const md = fs.readFileSync(path.join(skill, 'SKILL.md'), 'utf8'), desc = /^description: (.+)$/m.exec(md)[1];
+ok(/^---\nname: prumo\n/.test(md) && desc.length <= 1024 && !/: /.test(desc), 'cabeçalho dentro do padrão', desc.length);
+const pf = require(path.join(S, 'motor.js')).OPTIONS.platform; ok(pf.every(p => md.includes('`' + p + '`')), 'todas as IAs estão no SKILL.md', pf.filter(p => !md.includes('`' + p + '`')));
+ok(fs.readFileSync(path.join(raiz, 'prumo-para-colar.md'), 'utf8').length <= 8000, 'versão de colar cabe em 8.000 letras');
+console.log(falhas, 'falhas'); process.exit(falhas ? 1 : 0);
